@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description"
+        content="Premier IT Services & Training Institute – Web Development, UI/UX Design, Internships, and Placement Support. Transform your career or business with us.">
+    <meta name="keywords"
+        content="IT services, training institute, web design, react course, internship, placement, UI/UX">
+    <meta name="author" content="TechNova Solutions">
+    <title>TechNova | IT Services + Training Institute</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background: #ffffff;
+            color: #1e293b;
+        }
+
+        :root {
+            --primary: #0f3b5f;
+            --primary-dark: #0a2c47;
+            --secondary: #2c7da0;
+            --accent: #61dafb;
+            --light-bg: #f8fafc;
+            --gray-light: #eef2f6;
+        }
+
+        /* Sticky Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 2rem;
+            transition: all 0.3s;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary) !important;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand span {
+            color: var(--secondary);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: 0.2s;
+            color: #1e2a3a !important;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e6f2f9 100%);
+            padding: 100px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(44, 125, 160, 0.08) 0%, rgba(15, 59, 95, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #0f3b5f, #2c7da0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 40px;
+            transition: all 0.2s;
+            box-shadow: 0 5px 12px rgba(15, 59, 95, 0.2);
+            color: var(--light-bg);
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(15, 59, 95, 0.25);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            padding: 10px 26px;
+            font-weight: 600;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .card-service,
+        .course-card,
+        .testimonial-card,
+        .intern-card {
+            border: none;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            height: 100%;
+        }
+
+        .card-service:hover,
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .icon-circle {
+            background: #eef2ff;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .bg-soft-blue {
+            background: var(--light-bg);
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .company-logo-place {
+            background: white;
+            border-radius: 50px;
+            padding: 0.6rem 1.2rem;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        footer {
+            background: #0a1927;
+            color: #cddfe7;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            padding: 12px 20px;
+            z-index: 1000;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float i {
+            font-size: 1.6rem;
+            margin-right: 8px;
+        }
+
+        .whatsapp-float:hover {
+            background: #1ebea5;
+            transform: scale(1.02);
+        }
+
+        .trust-badge img {
+            height: 40px;
+            margin: 0 10px;
+            filter: grayscale(0.2);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .navbar {
+                padding: 0.6rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Tech<span>Nova</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#training">Training</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#internship">Internship</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#placements">Placements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <h1>IT Services + Training Institute</h1>
+                    <p class="lead mt-3">Innovative digital solutions for businesses & industry-ready tech training for
+                        students & professionals. One stop for growth.</p>
+                    <div class="mt-4 d-flex flex-wrap gap-3">
+                        <a href="#services" class="btn btn-primary-custom btn-lg"><i
+                                class="fas fa-chart-line me-2"></i>Explore Services</a>
+                        <a href="#training" class="btn btn-outline-custom btn-lg"><i
+                                class="fas fa-graduation-cap me-2"></i>Join Training / Internship</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 mt-4 mt-lg-0 text-center" data-aos="fade-left">
+                    <img src="blog-post-2.jpg" alt="Tech Visual" class="img-fluid rounded-4 shadow-lg"
+                        style="max-width: 100%;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="row g-5 align-items-center">
+                <div class="col-md-6" data-aos="fade-right">
+                    <h2 class="section-title">About TechNova</h2>
+                    <p class="mt-3">We are a future-ready IT firm and accredited training institute. Since 2018, we’ve
+                        empowered 200+ businesses with cutting-edge tech solutions and shaped 1500+ tech aspirants
+                        through hands-on training & real-world projects.</p>
+                    <div class="mt-4">
+                        <h5><i class="fas fa-bullseye text-secondary me-2"></i>Mission</h5>
+                        <p class="px-2">Bridge the gap between industry technology and talent through outcome-driven
+                            services &
+                            education.</p>
+                        <h5><i class="fas fa-eye text-secondary me-2"></i>Vision</h5>
+                        <p class="px-2">To become a global hub for innovation and career transformation.</p>
+                    </div>
+                    <div class="mt-3"><strong>Why choose us?</strong> ✅ Industry expert trainers ✅ Live projects ✅ 24/7
+                        support ✅ Placement assistance
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="bg-light p-4 rounded-4 shadow-sm">
+                        <h4><i class="fas fa-users"></i> Meet Our Founder</h4>
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Founder"
+                            class="rounded-circle me-3" width="70" height="70">
+                        <p class="mt-2"><strong>Arjun Mehta</strong> – ex-senior architect at Microsoft, with 14+ years
+                            in tech & edtech.</p>
+                        <p class="small">Our team of 25+ developers & mentors ensures quality delivery and career
+                            success.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-soft-blue">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Our IT Services</h2>
+                <p>Scalable, modern solutions for business growth</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="zoom-in">
+                    <div class="card-service">
+                        <div class="icon-circle"><i class="fas fa-code"></i></div>
+                        <h4>Web Design</h4>
+                        <p>Pixel-perfect responsive designs with modern UI/UX principles.</p><a href="#"
+                            class="text-primary fw-bold">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card-service">
+                        <div class="icon-circle"><i class="fab fa-react"></i></div>
+                        <h4>Web Development</h4>
+                        <p>Full-stack apps using React, Node, Laravel, and scalable backend.</p><a href="#"
+                            class="text-primary fw-bold">Get Quote <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card-service">
+                        <div class="icon-circle"><i class="fas fa-sync-alt"></i></div>
+                        <h4>Website Redesign</h4>
+                        <p>Revamp legacy websites with modern tech & increased conversion.</p><a href="#"
+                            class="text-primary fw-bold">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in">
+                    <div class="card-service">
+                        <div class="icon-circle"><i class="fas fa-paint-brush"></i></div>
+                        <h4>UI/UX Design</h4>
+                        <p>User-centric interfaces & prototyping delivering seamless experiences.</p><a href="#"
+                            class="text-primary fw-bold">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card-service">
+                        <div class="icon-circle"><i class="fas fa-headset"></i></div>
+                        <h4>Maintenance & Support</h4>
+                        <p>24/7 monitoring, updates, security patches & server management.</p><a href="#"
+                            class="text-primary fw-bold">Contact Support <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Section -->
+    <section id="training" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="section-title">📘 Training Programs</h2>
+                <p>Career-ready courses — Beginner to Advanced</p>
+            </div>
+            <div class="row g-4 mt-2">
+                <div class="col-md-6 col-lg-4" data-aos="flip-left">
+                    <div class="course-card"><i class="fab fa-html5 fa-2x text-danger"></i>
+                        <h4 class="mt-2">HTML5, CSS3 & JS</h4>
+                        <p>Duration: 6 weeks | Level: Beginner | Online/Offline</p>
+                        <p>✅ Certification + Live Projects</p><a href="#" class="btn btn-sm btn-outline-custom">Enroll
+                            Now</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-delay="100">
+                    <div class="course-card"><i class="fab fa-js fa-2x text-warning"></i>
+                        <h4>JavaScript & React.js</h4>
+                        <p>Duration: 8 weeks | Level: Intermediate</p>
+                        <p>Build real-world SPA, Redux, Hooks. Certification included.</p><a href="#"
+                            class="btn btn-sm btn-outline-custom">Enroll Now</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-delay="200">
+                    <div class="course-card"><i class="fab fa-python fa-2x text-primary"></i>
+                        <h4>Python & Django</h4>
+                        <p>Duration: 10 weeks | Backend development, APIs, DB integration.</p>
+                        <p>📜 Certificate + Major Project</p><a href="#" class="btn btn-sm btn-outline-custom">Check
+                            Details</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-left">
+                    <div class="course-card"><i class="fas fa-database fa-2x text-info"></i>
+                        <h4>Full Stack MERN</h4>
+                        <p>16 weeks | MongoDB, Express, React, Node | 2 live projects</p>
+                        <p>Mode: Hybrid (online/offline)</p><a href="#" class="btn btn-sm btn-outline-custom">Apply
+                            Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internship Program Section -->
+    <section id="internship" class="py-5 bg-soft-blue">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6" data-aos="fade-right">
+                    <h2 class="section-title">🚀 Internship Program</h2>
+                    <p>Real project experience, mentorship & industry exposure. 3–6 months program for students,
+                        freshers & career switchers.</p>
+                    <ul class="list-unstyled mt-3 px-2">
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Work on live client projects</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>1:1 mentorship from senior developers
+                        </li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Certificate + Experience letter</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Performance-based stipend & PPO</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary-custom">Apply for Internship →</a>
+                </div>
+                <div class="col-md-6 text-center my-3" data-aos="fade-left"><img src="blog-post-2.jpg"
+                        class="img-fluid rounded-4 shadow" alt="internship"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Placement Highlights -->
+    <section id="placements" class="py-5 bg-white">
+        <div class="container text-center">
+            <h2 class="section-title">🏆 Placement Highlights</h2>
+            <p>Where our students & trainees work today</p>
+            <div class="row justify-content-center my-4">
+                <div class="col-md-3">
+                    <div class="stat-number">500+</div>
+                    <p>Students Trained</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-number">200+</div>
+                    <p>Placed in Top Companies</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-number">96%</div>
+                    <p>Placement Assistance Success</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-number">25+</div>
+                    <p>Trainers</p>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap justify-content-center gap-4 mt-3">
+                <span class="company-logo-place"><i class="fab fa-google"></i> Google</span>
+                <span class="company-logo-place"><i class="fab fa-microsoft"></i> Microsoft</span>
+                <span class="company-logo-place"><i class="fab fa-amazon"></i> Amazon</span>
+                <span class="company-logo-place"><i class="fas fa-chart-line"></i> Fractal</span>
+                <span class="company-logo-place"><i class="fas fa-code"></i> Accenture</span>
+            </div>
+            <div class="mt-5"><i class="fas fa-trophy text-warning fa-2x"></i>
+                <p class="mt-2">Our placement cell provides mock interviews, resume building & career counselling</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-5 bg-soft-blue">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="section-title">❤️ Testimonials</h2>
+                <p>What clients & students say</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-up">
+                    <div class="testimonial-card"><i class="fas fa-quote-left fa-2x text-secondary opacity-50"></i>
+                        <p class="mt-2">"Web development team delivered our SaaS platform ahead of schedule. Outstanding
+                            support!"</p>
+                        <div><strong>Riya S.</strong> - Startup Founder</div>
+                        <div><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card"><i class="fas fa-quote-left fa-2x text-secondary opacity-50"></i>
+                        <p class="mt-2">"Training program gave me the confidence to crack Amazon interview. React course
+                            is best!"</p>
+                        <div><strong>Kunal Verma</strong> - Ex-intern, now SDE</div>
+                        <div><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star-half-alt text-warning"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card"><i class="fas fa-quote-left fa-2x text-secondary opacity-50"></i>
+                        <p class="mt-2">"UI/UX service made our product extremely intuitive. The team’s work boosted
+                            retention."</p>
+                        <div><strong>Neha Patel</strong> - Product Lead</div>
+                        <div><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card"><i class="fas fa-quote-left fa-2x text-secondary opacity-50"></i>
+                        <p class="mt-2">"The internship program gave me real startup experience, now working full-time
+                            as a dev. Highly recommend."</p>
+                        <div><strong>Aditya Roy</strong> - Trainee</div>
+                        <div><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up">
+                    <div class="testimonial-card"><i class="fas fa-quote-left fa-2x text-secondary opacity-50"></i>
+                        <p class="mt-2">"Web development team delivered our SaaS platform ahead of schedule. Outstanding
+                            support!"</p>
+                        <div><strong>Riya S.</strong> - Startup Founder</div>
+                        <div><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card"><i class="fas fa-quote-left fa-2x text-secondary opacity-50"></i>
+                        <p class="mt-2">"Training program gave me the confidence to crack Amazon interview. React course
+                            is best!"</p>
+                        <div><strong>Kunal Verma</strong> - Ex-intern, now SDE</div>
+                        <div><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star-half-alt text-warning"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card"><i class="fas fa-quote-left fa-2x text-secondary opacity-50"></i>
+                        <p class="mt-2">"UI/UX service made our product extremely intuitive. The team’s work boosted
+                            retention."</p>
+                        <div><strong>Neha Patel</strong> - Product Lead</div>
+                        <div><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card"><i class="fas fa-quote-left fa-2x text-secondary opacity-50"></i>
+                        <p class="mt-2">"The internship program gave me real startup experience, now working full-time
+                            as a dev. Highly recommend."</p>
+                        <div><strong>Aditya Roy</strong> - Trainee</div>
+                        <div><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                                class="fas fa-star text-warning"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strong CTA Section -->
+    <section class="py-5" style="background: linear-gradient(120deg, #0f3b5f, #1c5d7e); color: white;">
+        <div class="container text-center py-5">
+            <h2 class="display-5 fw-bold">Start Your Career in IT Today</h2>
+            <p class="lead">Join our training or scale your business with reliable IT services. Your success starts
+                here.</p>
+            <div class="mt-4"><a href="#contact" class="btn btn-light btn-lg rounded-pill px-4">Grow Your Business With
+                    Us →</a> <a href="#training" class="btn btn-outline-light btn-lg rounded-pill ms-3 px-4">Become a
+                    Pro</a></div>
+        </div>
+    </section>
+
+    <!-- Contact Section + FAQ / Blog / Trust badges -->
+    <section id="contact" class="py-5 bg-white">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <form id="contactForm">
+                        <div class="mb-3"><input type="text" class="form-control" placeholder="Full Name" required>
+                        </div>
+                        <div class="mb-3"><input type="email" class="form-control" placeholder="Email Address" required>
+                        </div>
+                        <div class="mb-3"><input type="tel" class="form-control" placeholder="Phone Number"></div>
+                        <div class="mb-3"><textarea rows="4" class="form-control"
+                                placeholder="Message / Query about services or training?"></textarea></div>
+                        <button type="submit" class="btn btn-primary-custom">Send Message <i
+                                class="fas fa-paper-plane"></i></button>
+                    </form>
+                    <div class="mt-4"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> 45, Techno Hub, MG Road,
+                        Bangalore - 560001<br><i class="fas fa-phone-alt me-2"></i> +91 98765 43210 <i
+                            class="fas fa-envelope ms-3 me-2"></i> hello@technova.com</div>
+                    <div class="mt-3"><iframe
+                            src="https://maps.google.com/maps?q=bangalore%2C%20MG%20Road&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="200" style="border:0; border-radius: 20px;" allowfullscreen=""
+                            loading="lazy"></iframe></div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="mb-4">
+                        <h4>📌 FAQ's</h4>
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header"><button class="accordion-button" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq1">Do you provide online
+                                        training?</button></h2>
+                                <div id="faq1" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">Yes! All courses available online live, and recorded
+                                        sessions.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq2">Internship
+                                        eligibility?</button></h2>
+                                <div id="faq2" class="accordion-collapse collapse">
+                                    <div class="accordion-body">Students, freshers, and professionals seeking real
+                                        projects. Basic programming knowledge preferred.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq3">Do you offer placement
+                                        guarantee?</button></h2>
+                                <div id="faq3" class="accordion-collapse collapse">
+                                    <div class="accordion-body">We provide 100% placement assistance, resume prep, and
+                                        interview calls. Many placed in top MNCs.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- mini blog section -->
+                    <div class="mt-5">
+                        <h4>📝 Latest from Blog</h4>
+                        <div class="bg-light p-3 rounded-3"><i class="fas fa-newspaper"></i> <strong>Top 5 Tech Skills
+                                for 2026</strong> – Read more about AI & full-stack trends. <a href="#">Read</a></div>
+                        <div class="bg-light p-3 rounded-3 mt-2"><i class="fas fa-code"></i> <strong>How to Ace
+                                Technical Interviews</strong> – Tips from our hiring partners. <a href="#">Explore</a>
+                        </div>
+                    </div>
+                    <!-- Trust Badges -->
+                    <div class="mt-5 trust-badge text-center">
+                        <p class="fw-bold">Trusted by industry leaders</p><img
+                            src="https://placehold.co/80x40/0f3b5f/white?text=ISO" alt="iso"><img
+                            src="https://placehold.co/80x40/2c7da0/white?text=NSDC" alt="nsdc"><img
+                            src="https://placehold.co/80x40/ffffff/0f3b5f?text=Google+Partner" alt="partner">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>TechNova</h5>
+                    <p>Innovative IT solutions & world-class training institute bridging the gap.</p>
+                    <div><i class="fab fa-linkedin me-2"></i><i class="fab fa-twitter me-2"></i><i
+                            class="fab fa-instagram"></i></div>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#services" class="text-white-50 text-decoration-none">Services</a></li>
+                        <li><a href="#training" class="text-white-50 text-decoration-none">Training</a></li>
+                        <li><a href="#internship" class="text-white-50 text-decoration-none">Internship</a></li>
+                        <li><a href="#contact" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Subscribe</h5>
+                    <p>Get updates on new courses and offers</p>
+                    <div class="input-group"><input type="email" class="form-control" placeholder="Email"><button
+                            class="btn btn-secondary">→</button></div>
+                </div>
+            </div>
+            <hr class="mt-4">
+            <div class="text-center pt-2 small">© 2026 TechNova Solutions — All Rights Reserved. IT Services + Training
+                Institute</div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Integration -->
+    <a href="https://wa.me/919876543210?text=Hello%20TechNova%2C%20I'm%20interested%20in%20your%20services%2Ftraining"
+        class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i> Chat with us</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+        document.querySelector('#contactForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert("Thank you! Our team will get back to you shortly."); });
+    </script>
+</body>
+
+</html>
